@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pollution's Fiscal Toll</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: the course lecture pages — calm, academic, burgundy on blush, heavy Figtree titles.
+   IDEA: the term paper as a lecture you can Read or Present, like the Day pages.
+   PICTURE: recreated tables, tiles and bars in the lecture's own pieces; the paper's charts framed as figures.
+   COLOUR and TYPE: blush #F8F2F3, ink #1B0F16, burgundy #780E20; Figtree 800 titles, 400 body.
+   LAYOUT: fixed top bar, contents sidebar, one long read or one slide at a time. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F8F2F3,#140b10);--ink:light-dark(#1B0F16,#f4ecee);--mute:light-dark(#786E73,#b4a7ad);
+--acc:light-dark(#780E20,#e5788b);--acc2:light-dark(#5e0a18,#c24a5e);--card:light-dark(#fff,#1e1419);
+--tile:light-dark(#f4f2f2,#271b21);--line:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.11));
+--soft:light-dark(rgba(0,0,0,.035),rgba(255,255,255,.05));--glow:light-dark(rgba(120,14,32,.16),rgba(229,120,139,.12));
+--pos:light-dark(#1d7a54,#5fd0a0);--neg:light-dark(#780E20,#ef8a9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Figtree,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip;
+background-image:radial-gradient(60% 50% at 18% 0%,var(--glow),transparent 65%),radial-gradient(50% 45% at 100% 100%,var(--glow),transparent 70%);background-attachment:fixed}
+h1,h2,h3{font-weight:800;margin:0;text-wrap:balance}
+sub{font-size:.68em;line-height:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M8 21v-6l-2-3 6-2 6 2-2 3v6"/></symbol>
+  <symbol id="i-lung" viewBox="0 0 24 24"><path d="M12 4v8M12 12c-2 0-3-2-5-2-2 0-3 3-3 6s1 4 3 4 5-1 5-4zM12 12c2 0 3-2 5-2 2 0 3 3 3 6s-1 4-3 4-5-1-5-4z"/></symbol>
+  <symbol id="i-law" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<style>
+.bar{position:fixed;inset:0 0 auto 0;height:54px;z-index:30;display:flex;align-items:center;gap:14px;padding:0 14px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tb{display:inline-grid;place-items:center;height:34px;min-width:34px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:500 14px Figtree,sans-serif;cursor:pointer;gap:6px;grid-auto-flow:column}
+.tb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb:focus-visible,.toc a:focus-visible,.nav button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,var(--acc),var(--acc2));color:#fff;font-weight:800;font-size:13px;letter-spacing:-.02em}
+.bt{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 80%,var(--mute));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:14px;border-left:1px solid var(--line)}
+.sp{flex:1}
+.modes{display:flex;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
+.modes .tb{border:0;background:transparent;height:30px}
+.modes .tb[aria-pressed=true]{background:var(--acc);color:#fff}
+@media(max-width:760px){.bt,.opt{display:none}}
+</style>
+<header class="bar">
+  <button class="tb" id="bMenu" aria-label="Contents"><svg><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <span class="mark" aria-hidden="true">PE</span>
+  <span class="bt">Kuwait's pollution takes a fiscal toll</span>
+  <span class="sp"></span>
+  <button class="tb opt" id="bHome" aria-label="Back to start"><svg><path d="M4 11l8-7 8 7v9H4z"/></svg></button>
+  <div class="modes" role="group" aria-label="View">
+    <button class="tb" id="bRead" aria-pressed="true"><svg><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>Read</button>
+    <button class="tb" id="bPres" aria-pressed="false"><svg><path d="M8 5l11 7-11 7z"/></svg>Present</button>
+  </div>
+  <button class="tb" id="bTheme" aria-label="Light or dark"><svg><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg></button>
+  <button class="tb opt" id="bFull" aria-label="Fullscreen"><svg><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</header>
+
+<style>
+.side{position:fixed;top:54px;bottom:0;left:0;width:262px;z-index:20;overflow-y:auto;background:color-mix(in srgb,var(--bg) 92%,var(--card));border-right:1px solid var(--line);padding-bottom:40px;transition:transform .25s}
+.side .hd{padding:22px 18px 18px;border-bottom:1px solid var(--line)}
+.side .k{display:flex;justify-content:space-between;font-size:12.5px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.side h2{font-size:18px;line-height:1.25;letter-spacing:-.01em;margin-top:14px}
+.side p{font-size:14.5px;color:var(--mute);margin:8px 0 0;line-height:1.4}
+.toc{list-style:none;margin:0;padding:10px 0}
+.toc .g{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:16px 18px 6px}
+.toc .g b{color:var(--acc);font-weight:600}
+.toc a{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:7px 18px;font-size:15px;color:var(--ink);text-decoration:none;border-left:3px solid transparent;line-height:1.35}
+.toc a span{color:var(--mute);font-size:13px;padding-top:1px}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--soft);border-left-color:var(--acc);font-weight:600}
+.toc a.on span{color:var(--acc)}
+main{margin-left:262px;padding-top:54px;transition:margin .25s}
+body.nav-off .side{transform:translateX(-100%)}
+body.nav-off main{margin-left:0}
+.veil{display:none}
+@media(max-width:900px){main{margin-left:0}.side{transform:translateX(-100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+body.nav-on .side{transform:none}body.nav-on .veil{display:block;position:fixed;inset:54px 0 0;z-index:15;background:rgba(20,5,10,.3)}}
+</style>
+<aside class="side" id="side" aria-label="Contents">
+  <div class="hd">
+    <div class="k"><span>Contents</span><span>Term project</span></div>
+    <h2>Kuwait's Pollution Takes a Fiscal Toll</h2>
+    <p>Public Economics · Murad, Aldousari &amp; Al-Samhan</p>
+  </div>
+  <ul class="toc" id="toc"></ul>
+</aside>
+<div class="veil" id="veil"></div>
+
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.slide{padding:26px 0}
+.slide-head .eyebrow{display:none}
+.slide h3{font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.lede{font-size:20px;color:var(--mute);margin:10px 0 18px;max-width:58ch;line-height:1.45}
+.slide p{margin:0 0 14px;max-width:68ch}
+.slide p.note{font-size:15px;color:var(--mute)}
+.cite{color:var(--mute);font-size:.9em;white-space:nowrap}
+.sec-open{padding:clamp(48px,6vw,72px) 0 6px;border-top:1px solid var(--line);margin-top:22px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+.sec-open h2{font-size:clamp(38px,5vw,54px);letter-spacing:-.035em;line-height:1.02}
+/* present mode */
+body.present .read-only{display:none}
+body.present main{height:100dvh;overflow:hidden}
+body.present .deck{padding:18px clamp(12px,2vw,24px) 0;max-width:none}
+body.present .slide{display:none;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -40px rgba(60,10,20,.45);
+height:calc(100dvh - 54px - 18px - 56px);overflow-y:auto;padding:clamp(26px,4.5vw,60px) clamp(22px,5vw,72px)}
+body.present .slide.is-cur{display:block;animation:in .3s ease}
+body.present .slide-head .eyebrow{display:block}
+body.present .slide h3{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;line-height:1.05}
+body.present .slide>*{max-width:1080px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nav{display:none}
+body.present .nav{display:flex;align-items:center;gap:12px;position:fixed;bottom:0;right:0;left:262px;height:56px;padding:0 22px;font-size:13.5px;color:var(--mute)}
+body.nav-off.present .nav{left:0}
+@media(max-width:900px){body.present .nav{left:0}}
+.nav kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid var(--line);border-radius:6px;background:var(--card);font:600 12px Figtree,sans-serif;color:var(--ink)}
+.nav button{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.nav button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.nav .cnt{min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.nav .hint{display:none}}
+</style>
+<main id="main">
+<div class="wrap deck" id="deck">
+
+<style>
+.cover{padding:clamp(48px,7vw,88px) 0 30px}
+.cover h1{font-size:clamp(44px,6.6vw,78px);line-height:1.02;letter-spacing:-.04em;max-width:13ch}
+.cover h1 span{color:var(--acc)}
+.cover .lede{font-size:clamp(18px,1.8vw,21px);max-width:60ch;margin-top:22px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;margin:28px 0 20px;overflow:hidden}
+.strip div{padding:18px 20px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0}
+.strip b{display:block;font-size:30px;font-weight:800;color:var(--acc);letter-spacing:-.02em;line-height:1}
+.strip span{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{font-size:14.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 14px}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+.by{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.by span{display:inline-flex;align-items:center;gap:7px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 12px}
+.by svg{width:14px;height:14px;fill:none;stroke:var(--mute);stroke-width:2}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){border-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--line)}}
+body.present .cover.is-cur{display:flex;flex-direction:column;justify-content:center}
+</style>
+<article class="slide cover" id="start" data-t="Start" data-s="0">
+  <p class="eyebrow" style="display:block">Public Economics · Term project</p>
+  <h1>Kuwait's pollution <span>takes a fiscal toll</span></h1>
+  <p class="lede">Kuwait's dust levels run almost nine times the WHO guideline, and its healthcare is free for citizens and residents. This project follows the chain from subsidised water to fine particles to admissions, then asks the World Bank data whether PM<sub>2.5</sub> shows up in health spending per capita.</p>
+  <div class="by">
+    <span><svg><use href="#i-user"/></svg>Meshari Murad</span>
+    <span><svg><use href="#i-user"/></svg>Fajar Aldousari</span>
+    <span><svg><use href="#i-user"/></svg>Abdullah Al-Samhan</span>
+  </div>
+  <div class="strip">
+    <div><b>8</b><span>Sections</span></div>
+    <div><b>22</b><span>Topics</span></div>
+    <div><b>23</b><span>Slides</span></div>
+    <div><b>6</b><span>Tables</span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</article>
+
+<style>
+.q{position:relative;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2;padding:26px 28px 26px 32px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin:8px 0 18px;max-width:none}
+.q::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:6px 0 18px}
+.tile{position:relative;background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px}
+.tile svg.ic{position:absolute;top:16px;right:16px;width:20px;height:20px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile .num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:700;margin-bottom:12px}
+.tile b{display:block;font-size:19px;font-weight:700;line-height:1.2;padding-right:26px}
+.tile small{display:block;font-size:15px;color:var(--mute);margin-top:5px;line-height:1.4}
+.tile .big{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--acc);line-height:1;margin-bottom:8px;white-space:nowrap}
+.tile .big i{font-style:normal;font-size:.45em;color:var(--mute);font-weight:700;letter-spacing:0}
+</style>
+<div class="sec-open read-only" id="o1"><p class="eyebrow">01 · The question</p><h2>The question</h2></div>
+<article class="slide" id="question" data-s="1" data-t="The question">
+  <header class="slide-head"><p class="eyebrow">01 · The question</p><h3>One question, one gap</h3></header>
+  <p class="lede">Kuwait's environmental law is comprehensive. The cost of the pollution it fails to stop lands on the state budget.</p>
+  <div class="q">Do pollution emissions take a fiscal toll on Kuwait's annual healthcare budget?</div>
+  <p>The literature links PM<sub>2.5</sub> to hospital admissions and deaths in Kuwait, and to healthcare costs elsewhere. No paper had yet tested the link between Kuwait's air pollution and <b>government health expenditure per capita</b>. That is the gap this project fills.</p>
+</article>
+<article class="slide" id="glance" data-s="1" data-t="The answer at a glance">
+  <header class="slide-head"><p class="eyebrow">01 · The question</p><h3>The answer at a glance</h3></header>
+  <p class="lede">Pollution sits far above every guideline. Its fiscal footprint is real in the literature, but fragile in nine to 24 years of data.</p>
+  <div class="tiles">
+    <div class="tile"><svg class="ic"><use href="#i-cloud"/></svg><div class="big">62 <i>µg/m³</i></div><b>Mean PM<sub>2.5</sub></b><small>Against a WHO guideline of 5 µg/m³.</small></div>
+    <div class="tile"><svg class="ic"><use href="#i-coin"/></svg><div class="big">$1,356</div><b>Health spend per capita</b><small>Average 2015–2023; $953 over 2000–2023.</small></div>
+    <div class="tile"><svg class="ic"><use href="#i-chart"/></svg><div class="big">0.948</div><b>R² of the long model</b><small>2000–2023, 24 observations.</small></div>
+    <div class="tile"><svg class="ic"><use href="#i-target"/></svg><div class="big">+$4.7</div><b>Per extra µg/m³</b><small>Expected sign, not significant (p = 0.29).</small></div>
+  </div>
+</article>
+
+<style>
+.flow{display:flex;align-items:stretch;gap:6px;margin:8px 0 18px}
+.flow .tile{flex:1}
+.flow>svg{flex:none;align-self:center;width:18px;height:18px;fill:none;stroke:var(--acc);stroke-width:2.2}
+@media(max-width:820px){.flow{flex-direction:column}.flow>svg{transform:rotate(90deg)}}
+.bars{display:grid;gap:12px;margin:10px 0 18px;max-width:620px}
+.bars .r{display:grid;grid-template-columns:130px minmax(0,1fr) 84px;gap:12px;align-items:center;font-size:16px}
+.bars .t{height:14px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bars .t i{display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--acc) 40%,var(--mute))}
+.bars .r.hi .t i{background:var(--acc)}
+.bars .r.hi{font-weight:700}
+.bars .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+</style>
+<div class="sec-open read-only" id="o2"><p class="eyebrow">02 · Why the air is so heavy</p><h2>Why the air is so heavy</h2></div>
+<article class="slide" id="chain" data-s="2" data-t="A chain reaction">
+  <header class="slide-head"><p class="eyebrow">02 · Why the air is so heavy</p><h3>A chain reaction</h3></header>
+  <p class="lede">Kuwait has no renewable freshwater, so it desalinates. Near-free water turns that necessity into a cycle the budget pays for.</p>
+  <div class="flow">
+    <div class="tile"><span class="num">1</span><svg class="ic"><use href="#i-drop"/></svg><b>Near-zero price</b><small>The state subsidises water, so nobody limits waste.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">2</span><svg class="ic"><use href="#i-up"/></svg><b>Excess demand</b><small>Often 400–500 litres per person a day, above the WHO benchmark.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">3</span><svg class="ic"><use href="#i-flame"/></svg><b>Fossil-fuelled plants</b><small>Multi-Stage Flash uses 22–25 kWh per m³.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">4</span><svg class="ic"><use href="#i-plus"/></svg><b>Admissions</b><small>Emissions drive chronic illness and hospital visits.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">5</span><svg class="ic"><use href="#i-coin"/></svg><b>Budget absorbs it</b><small>Healthcare is free for citizens and residents.</small></div>
+  </div>
+  <p class="note">Alshawaf (2008); Darwish &amp; Al-Najem (2005); Sahinkaya et al. (2023).</p>
+</article>
+<article class="slide" id="subsidy" data-s="2" data-t="The hidden subsidy">
+  <header class="slide-head"><p class="eyebrow">02 · Why the air is so heavy</p><h3>The hidden subsidy</h3></header>
+  <p class="lede">Energy subsidies are far larger than official figures once pollution damage is counted, and local air pollution is the largest hidden cost.</p>
+  <div class="two">
+    <div>
+      <p>Coady et al. (2017) measure a subsidy as the gap between what consumers pay for fossil fuels and their true cost, damage included. That matters most for heavily subsidised oil exporters like Kuwait.</p>
+      <p>Kuwait has fallen behind its GCC neighbours on sustainable infrastructure, while the UAE and Saudi Arabia have moved towards renewables for years. Vision 2035's cleaner-energy plans are still in progress.</p>
+    </div>
+    <div>
+      <p class="kick">Electricity per person per day</p>
+      <div class="bars">
+        <div class="r hi"><span>Kuwait</span><span class="t"><i style="width:100%"></i></span><span class="v">47 kWh</span></div>
+        <div class="r"><span>UAE</span><span class="t"><i style="width:85%"></i></span><span class="v">40 kWh</span></div>
+        <div class="r"><span>Saudi Arabia</span><span class="t"><i style="width:70%"></i></span><span class="v">33 kWh</span></div>
+      </div>
+      <p class="note">Worldometer (2026).</p>
+    </div>
+  </div>
+</article>
+<article class="slide" id="air" data-s="2" data-t="What is in the air">
+  <header class="slide-head"><p class="eyebrow">02 · Why the air is so heavy</p><h3>What is in the air</h3></header>
+  <p class="lede">Gulf winds from every direction keep micro-dust in the air. Over nine years the median sat almost nine times the WHO guideline.</p>
+  <div class="bars">
+    <div class="r hi"><span>Kuwait median</span><span class="t"><i style="width:100%"></i></span><span class="v">44 µg/m³</span></div>
+    <div class="r"><span>WHO guideline</span><span class="t"><i style="width:11.4%"></i></span><span class="v">5 µg/m³</span></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b>PM<sub>2.5</sub> · PM<sub>10</sub></b><small>Dust storms, road dust from traffic, construction and industry.</small></div>
+    <div class="tile"><b>NO<sub>2</sub> · NO<sub>x</sub></b><small>Motor vehicles and power generation plants.</small></div>
+    <div class="tile"><b>SO<sub>2</sub></b><small>Oil extraction, refineries, power and desalination plants.</small></div>
+    <div class="tile"><b>O<sub>3</sub></b><small>Sunlight reacting with vehicle and industrial exhaust.</small></div>
+    <div class="tile"><b>CO · VOCs</b><small>Congestion, industry and fugitive oil and gas emissions.</small></div>
+  </div>
+  <p class="note">Albahar et al. (2022); pollutants monitored by the Kuwait Environment Public Authority.</p>
+</article>
+
+<style>
+.w-tbl{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0 18px;overflow-x:auto}
+.w-tbl table{width:100%;border-collapse:collapse;font-size:16px}
+.w-tbl th{font-size:12.4px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 56%,transparent);background:var(--soft);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.w-tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:color-mix(in srgb,var(--ink) 86%,transparent)}
+.w-tbl tr:last-child td{border-bottom:0}
+.w-tbl td.n,.w-tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.w-tbl td:first-child{font-weight:700;color:var(--ink)}
+.w-tbl .sub-h th{background:transparent;font-size:11.5px;color:var(--acc);border-bottom:1px solid var(--line)}
+.w-tbl caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--mute);padding:8px 12px;border-top:1px solid var(--line)}
+@media(max-width:600px){.w-tbl table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}}
+</style>
+<div class="sec-open read-only" id="o3"><p class="eyebrow">03 · What it does to health</p><h2>What it does to health</h2></div>
+<article class="slide" id="risk" data-s="3" data-t="Who is most at risk">
+  <header class="slide-head"><p class="eyebrow">03 · What it does to health</p><h3>Who is most at risk</h3></header>
+  <p class="lede">Kuwaiti nationals face higher hospitalisation risk than non-Kuwaiti residents, and within them three groups stand out.</p>
+  <div class="tiles">
+    <div class="tile"><span class="num">1</span><svg class="ic"><use href="#i-user"/></svg><b>Over 65</b><small>The most susceptible group, also prioritised as senior citizens.</small></div>
+    <div class="tile"><span class="num">2</span><svg class="ic"><use href="#i-child"/></svg><b>Under 15</b><small>More outdoor exposure at school, clubs and sports, so a lifetime of chronic risk.</small></div>
+    <div class="tile"><span class="num">3</span><svg class="ic"><use href="#i-lung"/></svg><b>Pre-existing conditions</b><small>People with conditions such as asthma.</small></div>
+  </div>
+  <p>Indoors is no refuge. Cars, homes, offices and schools all take in outdoor air that filters cannot fully clean, and the dirtier the air, the harder air conditioning works, so energy use climbs <span class="cite">(Yuan et al., 2020)</span>.</p>
+</article>
+<article class="slide" id="evidence" data-s="3" data-t="Admissions and deaths">
+  <header class="slide-head"><p class="eyebrow">03 · What it does to health</p><h3>Admissions and deaths</h3></header>
+  <p class="lede">Every Kuwaiti study points the same way: more PM<sub>2.5</sub>, more admissions and more deaths.</p>
+  <div class="w-tbl"><table class="stack">
+    <thead><tr><th>Study</th><th>Data</th><th>+10 µg/m³ PM<sub>2.5</sub></th><th>−10 µg/m³ PM<sub>2.5</sub></th></tr></thead>
+    <tbody>
+      <tr><td>Albahar et al. (2022)</td><td>Respiratory admissions, 2010–2018</td><td>+1.61% respiratory hospitalisations over 5 days; 3.4–3.9% of admissions in excess</td><td>391 fewer admissions, plus 262 among under-15s</td></tr>
+      <tr><td>Alwadi et al. (2026)</td><td>All public hospitals; machine-learning PM<sub>2.5</sub> at 1 km²</td><td>+1% cardiopulmonary admissions, about 1,536 extra a year</td><td>Up to 403 admissions prevented a year</td></tr>
+      <tr><td>Alahmad et al. (2023)</td><td>70,321 deaths, 2001–2016</td><td>+1.19% all-cause mortality</td><td>About 52 deaths averted a year</td></tr>
+    </tbody>
+    <caption>The burden reaches life expectancy too: years of life lost from PM<sub>2.5</sub> and PM<sub>10</sub> (Al-Hemoud et al., 2018), and a consistently inverse link between CO<sub>2</sub> and life expectancy across the GCC, amplified by high energy use (Altaee et al., 2025).</caption>
+  </table></div>
+</article>
+<article class="slide" id="money" data-s="3" data-t="From health to money">
+  <header class="slide-head"><p class="eyebrow">03 · What it does to health</p><h3>From health to money</h3></header>
+  <p class="lede">Air pollution is an economic burden, not only a public-health one.</p>
+  <div class="two">
+    <div class="tile"><svg class="ic"><use href="#i-coin"/></svg><div class="big">Welfare</div><b>World Bank &amp; IHME (2016)</b><small>Price premature deaths by what society would pay to avoid them, and count the labour income lost.</small></div>
+    <div class="tile"><svg class="ic"><use href="#i-plus"/></svg><div class="big">$16,000+</div><b>Deryugina et al. (2019)</b><small>Using shifts in wind direction, each extra 1 µg/m³ of PM<sub>2.5</sub> raises emergency inpatient costs by over $16,000 per million elderly Medicare beneficiaries in the US.</small></div>
+  </div>
+  <p style="margin-top:16px">That causal US evidence is especially relevant to Kuwait, where concentrations are far higher and the elderly are among the most affected.</p>
+</article>
+
+<style>
+.fig-c{position:relative;min-height:280px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:6px 0 10px}
+.fig-c svg{position:absolute;inset:0;width:100%;height:100%}
+.checks{list-style:none;padding:0;margin:6px 0 16px;display:grid;gap:9px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.checks svg{width:18px;height:18px;margin-top:4px;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div class="sec-open read-only" id="o4"><p class="eyebrow">04 · The policy side</p><h2>The policy side</h2></div>
+<article class="slide" id="law" data-s="4" data-t="Strict on paper">
+  <header class="slide-head"><p class="eyebrow">04 · The policy side</p><h3>Strict on paper</h3></header>
+  <p class="lede">Law No. 42 of 2014 sets strict mandates. Emission levels do not reflect them.</p>
+  <ul class="checks">
+    <li><svg><use href="#i-check"/></svg>Environment Public Authority approval of an Environmental Impact Assessment for every industrial licence</li>
+    <li><svg><use href="#i-check"/></svg>Mandatory ceilings for particulate pollutants; Articles 45–53 prohibit PM<sub>2.5</sub>, PM<sub>10</sub>, SO<sub>2</sub>, NO<sub>x</sub> and VOCs beyond WHO thresholds</li>
+    <li><svg><use href="#i-check"/></svg>Water and marine conservation, and regulated waste management</li>
+  </ul>
+  <p>Last revised in 2014, the law needs updating to match Vision 2035. Meanwhile the EPA has expanded its monitoring network, checking air quality every five minutes to catch spikes from industry and dust storms <span class="cite">(Kuwait Times, 2026)</span>.</p>
+</article>
+<article class="slide" id="reform" data-s="4" data-t="Subsidy reform">
+  <header class="slide-head"><p class="eyebrow">04 · The policy side</p><h3>Subsidy reform, and its limit</h3></header>
+  <p class="lede">Alolayan et al. (2022): pay households the full subsidy in cash, and raise gasoline, water and electricity to their true price.</p>
+  <div class="two">
+    <div class="tiles" style="margin:0">
+      <div class="tile"><div class="big">$5.8bn</div><b>Net benefit a year</b><small>Mostly from fewer premature deaths.</small></div>
+      <div class="tile"><div class="big">⅔</div><b>Would accept it</b><small>Most respondents admit overusing these resources.</small></div>
+    </div>
+    <div>
+      <p class="kick">Where Kuwait's PM<sub>2.5</sub> exposure comes from</p>
+      <div class="bars">
+        <div class="r"><span>Dust and sand</span><span class="t"><i style="width:100%"></i></span><span class="v">≈ 50%</span></div>
+        <div class="r hi"><span>Power plants</span><span class="t"><i style="width:36%"></i></span><span class="v">18%</span></div>
+        <div class="r"><span>Traffic</span><span class="t"><i style="width:22%"></i></span><span class="v">11%</span></div>
+      </div>
+      <p class="note">Reform reaches only the part of PM<sub>2.5</sub> that power plants cause.</p>
+    </div>
+  </div>
+</article>
+<article class="slide" id="theory" data-s="4" data-t="The demand curve">
+  <header class="slide-head"><p class="eyebrow">04 · The policy side</p><h3>A move along the demand curve</h3></header>
+  <p class="lede">The subsidy absorbs the high production cost. A lower price moves consumption down the demand curve to a higher quantity, with no incentive to conserve.</p>
+  <div class="two">
+    <div class="fig-c" id="dfig" role="img" aria-label="Demand curve: the subsidised price sits below the true cost, giving a larger quantity"></div>
+    <div>
+      <p>2026 showed the reverse is possible. During that year's regional tensions the government pushed conservation:</p>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg>Thermostats fixed at a set temperature, on automatic</li>
+        <li><svg><use href="#i-check"/></svg>Heavy use cut at peak hours, 11 AM to 5 PM</li>
+        <li><svg><use href="#i-check"/></svg>Unused power units and lights switched off</li>
+      </ul>
+      <p class="note">Less consumption, and presumably fewer emissions.</p>
+    </div>
+  </div>
+</article>
+
+<style>
+.eq{margin:8px 0 20px;padding:24px;border-radius:16px;background:linear-gradient(140deg,var(--acc),var(--acc2));color:#fff;overflow-x:auto;text-align:center;font-size:19px}
+.eq .katex{font-size:1.12em}
+figure{margin:6px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+figcaption{font-size:14px;color:var(--mute);margin-top:9px}
+figcaption b{color:var(--acc)}
+.sign{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-weight:800;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+</style>
+<div class="sec-open read-only" id="o5"><p class="eyebrow">05 · Data and model</p><h2>Data and model</h2></div>
+<article class="slide" id="data" data-s="5" data-t="The data">
+  <header class="slide-head"><p class="eyebrow">05 · Data and model</p><h3>The data</h3></header>
+  <p class="lede">World Bank World Development Indicators: 2015–2023 for the main model (n = 9, covering COVID-19), extended to 2000–2023 (n = 24) as a check.</p>
+  <div class="w-tbl"><table>
+    <thead>
+      <tr><th rowspan="2">Variable</th><th class="n" colspan="2">2015–2023 · n = 9</th><th class="n" colspan="4">2000–2023 · n = 24</th></tr>
+      <tr class="sub-h"><th class="n">Mean</th><th class="n">SD</th><th class="n">Mean</th><th class="n">SD</th><th class="n">Min</th><th class="n">Max</th></tr>
+    </thead>
+    <tbody id="sumtb"></tbody>
+    <caption>Kuwait's fiscal year starts in April, so 2015/16 began in April 2015. Tables 1 and 5 of the paper.</caption>
+  </table></div>
+</article>
+<article class="slide" id="series" data-s="5" data-t="What the series show">
+  <header class="slide-head"><p class="eyebrow">05 · Data and model</p><h3>What the series show</h3></header>
+  <p class="lede">Spending peaks with COVID-19 in 2021. PM<sub>2.5</sub> bottoms out, then climbs sharply to a 2022 peak.</p>
+  <div class="two">
+    <figure><img src="img/f2.png" alt="Health expenditure per capita and PM2.5, 2015–2023" loading="lazy"><figcaption><b>Figure 1</b> · 2015–2023. PM<sub>2.5</sub> lowest in 2020, highest in 2022.</figcaption></figure>
+    <figure><img src="img/f6.png" alt="Health expenditure per capita and PM2.5, 2000–2023" loading="lazy"><figcaption><b>Figure 2</b> · 2000–2023. PM<sub>2.5</sub> peaks around 2008–09, lowest in 2014.</figcaption></figure>
+  </div>
+</article>
+<article class="slide" id="model" data-s="5" data-t="The model">
+  <header class="slide-head"><p class="eyebrow">05 · Data and model</p><h3>The model</h3></header>
+  <p class="lede">Health expenditure per capita on pollution, with GDP, inflation and exports as controls and a dummy for global crises.</p>
+  <div class="eq tex" data-tex="y = \beta_0 + \beta_1\,\mathrm{GDP} + \beta_2\,\mathrm{PM}_{2.5} + \beta_3\,\mathrm{Inflation} + \beta_4\,\mathrm{Exports} + \beta_5\,\mathrm{Crisis} + \varepsilon" data-d="1">y = β0 + β1 GDP + β2 PM2.5 + β3 Inflation + β4 Exports + β5 Crisis + ε</div>
+  <div class="w-tbl"><table class="stack">
+    <thead><tr><th>Term</th><th>Measure</th><th>Expected</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tex" data-tex="y">y</span></td><td>Government health expenditure per capita, US$</td><td>—</td><td>The dependent variable</td></tr>
+      <tr><td><span class="tex" data-tex="\beta_1">β1</span> GDP</td><td>US$ billions, annual</td><td><span class="sign">+</span></td><td>A richer state spends more</td></tr>
+      <tr><td><span class="tex" data-tex="\beta_2">β2</span> PM<sub>2.5</sub></td><td>Annual mean, µg/m³</td><td><span class="sign">+</span></td><td>More admissions and costs</td></tr>
+      <tr><td><span class="tex" data-tex="\beta_3">β3</span> Inflation</td><td>Consumer prices, annual %</td><td><span class="sign">+</span></td><td>Dearer equipment and wages</td></tr>
+      <tr><td><span class="tex" data-tex="\beta_4">β4</span> Exports</td><td>Goods and services, % of GDP</td><td><span class="sign">+</span></td><td>Oil revenue, likely weak</td></tr>
+      <tr><td><span class="tex" data-tex="\beta_5">β5</span> Crisis</td><td>1 in 2020–2021, else 0</td><td><span class="sign">+</span></td><td>Crises force health spending</td></tr>
+    </tbody>
+  </table></div>
+</article>
+<article class="slide" id="tests" data-s="5" data-t="The tests">
+  <header class="slide-head"><p class="eyebrow">05 · Data and model</p><h3>The tests</h3></header>
+  <p class="lede">Four steps, run on both samples.</p>
+  <div class="flow">
+    <div class="tile"><span class="num">1</span><b>Augmented Dickey–Fuller</b><small>Does each series have a unit root? Trending series inflate results.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">2</span><b>OLS</b><small>Estimate the five coefficients.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">3</span><b>Durbin–Watson · Breusch–Godfrey</b><small>Autocorrelation, one lag.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">4</span><b>Breusch–Pagan</b><small>Is the error variance constant?</small></div>
+  </div>
+</article>
+
+<style>
+.coef td.n b{font-weight:700}
+.up{color:var(--pos)}.dn{color:var(--neg)}
+.st{display:inline-block;min-width:26px;margin-left:6px;font-size:12px;font-weight:800;color:var(--acc);text-align:left}
+.p{color:var(--mute);font-size:13px;margin-left:4px}
+.ok,.no{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--pos) 13%,transparent);color:var(--pos)}
+.no{background:color-mix(in srgb,var(--neg) 12%,transparent);color:var(--neg)}
+.ok svg,.no svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3}
+.fit td{background:var(--soft)}
+</style>
+<div class="sec-open read-only" id="o6"><p class="eyebrow">06 · Results</p><h2>Results</h2></div>
+<article class="slide" id="adf" data-s="6" data-t="Stationarity first">
+  <header class="slide-head"><p class="eyebrow">06 · Results</p><h3>Stationarity first</h3></header>
+  <p class="lede">Most series trend over time, which can make relationships look stronger than they are. Treat every result with caution.</p>
+  <div class="w-tbl"><table>
+    <thead>
+      <tr><th rowspan="2">Variable</th><th class="n" colspan="3">2015–2023</th><th class="n" colspan="3">2000–2023</th></tr>
+      <tr class="sub-h"><th class="n">Z(t)</th><th class="n">p</th><th>Stationary</th><th class="n">Z(t)</th><th class="n">p</th><th>Stationary</th></tr>
+    </thead>
+    <tbody id="adftb"></tbody>
+    <caption>ADF with one lag. 5% critical value: −3.478 (n = 9) and −3.005 (n = 24). Tables 2 and 6 of the paper.</caption>
+  </table></div>
+</article>
+<article class="slide" id="ols" data-s="6" data-t="Two regressions">
+  <header class="slide-head"><p class="eyebrow">06 · Results</p><h3>Two regressions, two stories</h3></header>
+  <p class="lede">With nine years, pollution looks like it cuts spending. With 24, its sign turns positive, as expected, but loses significance.</p>
+  <div class="w-tbl"><table class="coef">
+    <thead><tr><th>Variable</th><th class="n">Expected</th><th class="n">2015–2023 (n = 9)</th><th class="n">2000–2023 (n = 24)</th></tr></thead>
+    <tbody id="olstb"></tbody>
+    <caption>Coefficient, p-value in grey. *** p &lt; 0.01, ** p &lt; 0.05, * p &lt; 0.1. Tables 3 and 7 of the paper.</caption>
+  </table></div>
+</article>
+<article class="slide" id="diag" data-s="6" data-t="Diagnostics">
+  <header class="slide-head"><p class="eyebrow">06 · Results</p><h3>Diagnostics</h3></header>
+  <p class="lede">The short model's residuals are autocorrelated. The long model passes both checks.</p>
+  <div class="w-tbl"><table class="stack">
+    <thead><tr><th>Test</th><th>Null</th><th class="n">2015–2023</th><th class="n">2000–2023</th></tr></thead>
+    <tbody>
+      <tr><td>Durbin–Watson</td><td>No autocorrelation</td><td class="n">d = 2.961 <span class="no"><svg><use href="#i-x"/></svg>Autocorrelated</span></td><td class="n">d = 1.902 <span class="ok"><svg><use href="#i-check"/></svg>Fine</span></td></tr>
+      <tr><td>Breusch–Godfrey, 1 lag</td><td>No serial correlation</td><td class="n">χ² = 7.346 · p = 0.0067 <span class="no"><svg><use href="#i-x"/></svg>Rejected</span></td><td class="n">χ² = 0.035 · p = 0.852 <span class="ok"><svg><use href="#i-check"/></svg>Holds</span></td></tr>
+      <tr><td>Breusch–Pagan</td><td>Constant variance</td><td class="n">χ² = 1.09 · p = 0.297 <span class="ok"><svg><use href="#i-check"/></svg>Holds</span></td><td class="n">χ² = 0.28 · p = 0.597 <span class="ok"><svg><use href="#i-check"/></svg>Holds</span></td></tr>
+    </tbody>
+    <caption>Autocorrelation can make the short model's results look more significant than they are. Tables 4 and 8 of the paper.</caption>
+  </table></div>
+</article>
+<article class="slide" id="reading" data-s="6" data-t="Reading the long model">
+  <header class="slide-head"><p class="eyebrow">06 · Results</p><h3>Reading the long model</h3></header>
+  <p class="lede">It explains about 95% of the variation. GDP carries it: each extra billion dollars adds about $9.6 per person.</p>
+  <div class="two">
+    <figure><img src="img/f7.png" alt="Health expenditure and inflation, 2000–2023" loading="lazy"><figcaption><b>Figure 3</b> · The 2008 inflation spike to 10.6% came with spending jumping from $673 to $835 per capita. After 2010 the two part ways.</figcaption></figure>
+    <figure><img src="img/f8.png" alt="Health expenditure and exports, 2000–2023" loading="lazy"><figcaption><b>Figure 4</b> · Exports fell from 68.5% to 47.6% of GDP in the 2014–16 oil collapse; spending held, shielded by fiscal reserves.</figcaption></figure>
+  </div>
+  <p>Inflation and exports both come out negative and significant, against expectations. Since GDP and exports are both driven by oil, they likely overlap, and their separate effects are hard to untangle. Crisis years add about $103 per person, but not significantly (p = 0.17).</p>
+</article>
+
+<style>
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:22px 24px;border-radius:18px;background:linear-gradient(140deg,var(--acc),var(--acc2));color:#fff;margin:8px 0 18px}
+.verdict b{font-size:clamp(44px,6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.verdict p{margin:0;font-size:18px;color:rgba(255,255,255,.9);max-width:none}
+@media(max-width:520px){.verdict{grid-template-columns:1fr}}
+</style>
+<div class="sec-open read-only" id="o7"><p class="eyebrow">07 · Conclusion</p><h2>Conclusion</h2></div>
+<article class="slide" id="answer" data-s="7" data-t="The answer">
+  <header class="slide-head"><p class="eyebrow">07 · Conclusion</p><h3>The answer</h3></header>
+  <div class="verdict"><b>Yes</b><p>Pollution emissions do weigh on Kuwait's annual healthcare budget. The law caps them at WHO thresholds; the data show they are not kept there, and the illnesses follow.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>Short sample</b><small>PM<sub>2.5</sub> and inflation negative, significant at 5%; exports positive at 10%.</small></div>
+    <div class="tile"><b>Long sample</b><small>PM<sub>2.5</sub> positive, not significant; inflation negative at 5%; exports negative at 1%.</small></div>
+    <div class="tile"><b>Caveat</b><small>Only PM<sub>2.5</sub> is stationary over 2000–2023, so the high R² may reflect shared trends.</small></div>
+  </div>
+</article>
+<article class="slide" id="action" data-s="7" data-t="What to do">
+  <header class="slide-head"><p class="eyebrow">07 · Conclusion</p><h3>What to do</h3></header>
+  <p class="lede">Make the law bite where the emissions come from.</p>
+  <div class="flow">
+    <div class="tile"><span class="num">1</span><svg class="ic"><use href="#i-law"/></svg><b>Harsher fines</b><small>On the corporations and industries most responsible.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">2</span><svg class="ic"><use href="#i-target"/></svg><b>Tighter controls</b><small>Control mechanisms to bring emissions down.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">3</span><svg class="ic"><use href="#i-eye"/></svg><b>Track the spikes</b><small>The EPA's new mobile stations find patterns for long-term fixes.</small></div>
+    <svg><use href="#i-chev"/></svg>
+    <div class="tile"><span class="num">4</span><svg class="ic"><use href="#i-plus"/></svg><b>Fewer admissions</b><small>Less respiratory illness, less strain on the health budget.</small></div>
+  </div>
+</article>
+
+<style>
+.refs{list-style:none;padding:0;margin:6px 0 0;columns:2 340px;column-gap:32px;font-size:14.5px;line-height:1.45;color:color-mix(in srgb,var(--ink) 80%,var(--mute))}
+.refs li{break-inside:avoid;margin-bottom:12px;padding-left:16px;text-indent:-16px;overflow-wrap:anywhere}
+.refs a{color:var(--acc);text-decoration:none}
+.foot{padding:48px 0 70px;margin-top:30px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+<div class="sec-open read-only" id="o8"><p class="eyebrow">08 · References</p><h2>References</h2></div>
+<article class="slide" id="refs" data-s="8" data-t="Sources">
+  <header class="slide-head"><p class="eyebrow">08 · References</p><h3>Sources</h3></header>
+  <ul class="refs">
+    <li>Alahmad, B., et al. (2023). Burden of fine air pollution on mortality in the desert climate of Kuwait. <i>J. Exposure Science &amp; Environmental Epidemiology</i>.</li>
+    <li>Albahar, S., et al. (2022). Air pollution and respiratory hospital admissions in Kuwait. <i>IJERPH</i>, 19(10), 5998. <a href="https://doi.org/10.3390/ijerph19105998">doi</a></li>
+    <li>Al-Hemoud, A., et al. (2018). DALYs in terms of YLL attributed to PM2.5 and PM10 exposures in Kuwait. <i>IJERPH</i>, 15(11), 2609. <a href="https://doi.org/10.3390/ijerph15112609">doi</a></li>
+    <li>Aliewi, A., &amp; Al-Tayyar, I. (2023). Daily per capita end use water consumption at residential areas in Kuwait. <a href="https://www.researchgate.net/publication/373439001">ResearchGate</a></li>
+    <li>Alshawaf, M. (2008). <i>Evaluating the Economic and Environmental Impacts of Water Subsidies in Kuwait</i>. <a href="https://doi.org/10.31390/gradschool_theses.3518">doi</a></li>
+    <li>Alolayan, M. A., et al. (2022). Reforming energy subsidy in Kuwait. <i>Kuwait Journal of Science</i>. <a href="https://journals.ku.edu.kw/kjs/index.php/KJS/article/view/11837">link</a></li>
+    <li>Altaee, H. H. A., et al. (2025). Impact of CO2 emissions, income, and urbanization on health status in GCC countries. <i>Global Transitions</i>, 7, 211–222.</li>
+    <li>Alwadi, Y., et al. (2026). A policy support analysis of air pollution epidemiology and hospital admissions in Kuwait. <i>J. Epidemiology and Global Health</i>, 16(1), 127. <a href="https://doi.org/10.1007/s44197-026-00609-9">doi</a></li>
+    <li>Chaabouni, S., &amp; Saidi, K. (2017). CO2 emissions, health spending and GDP growth. <i>Environmental Research</i>, 158, 137–144. <a href="https://doi.org/10.1016/j.envres.2017.05.041">doi</a></li>
+    <li>Coady, D., Parry, I., Sears, L., &amp; Shang, B. (2017). How large are global fossil fuel subsidies? <i>World Development</i>, 91, 11–27.</li>
+    <li>Darwish, M. A., Al Asfour, F., &amp; Al-Najem, N. (2003). Energy consumption by different desalting methods: Kuwait. <i>Desalination</i>, 152, 83–92. <a href="https://doi.org/10.1016/s0011-9164(02)01051-2">doi</a></li>
+    <li>Darwish, M. A., &amp; Al-Najem, N. (2005). The water problem in Kuwait. <i>Desalination</i>, 177, 167–177.</li>
+    <li>Deryugina, T., et al. (2019). The mortality and medical costs of air pollution. <i>American Economic Review</i>, 109(12), 4178–4219.</li>
+    <li>Gelan, A. U. (2018). Kuwait's energy subsidy reduction. <i>Energy Economics</i>, 71, 186–200. <a href="https://doi.org/10.1016/j.eneco.2018.02.014">doi</a></li>
+    <li>Graff Zivin, J., &amp; Neidell, M. (2012). The impact of pollution on worker productivity. <i>American Economic Review</i>, 102(7), 3652–3673.</li>
+    <li>Khan, A. M., et al. (2023). Energy consumption, tourism and economic growth in carbon emission: Kuwait. <i>Cogent Economics &amp; Finance</i>, 11(1). <a href="https://doi.org/10.1080/23322039.2023.2218680">doi</a></li>
+    <li>Kuwait Times (2026, Sept 8). EPA monitors air quality every five minutes amid high temperatures, dust storms. <a href="https://timeskuwait.com/epa-monitors-air-quality-every-five-minutes-amid-high-temperatures-dust-storms/">link</a></li>
+    <li>Statbase (2026). Current health expenditure per capita, Kuwait. <a href="https://statbase.org/data/kwt-current-health-expenditure-per-capita/">link</a></li>
+    <li>U.S. Energy Information Administration (n.d.). Kuwait. <a href="https://www.eia.gov/international/analysis/country/kwt">link</a></li>
+    <li>World Bank &amp; IHME (2016). <i>The cost of air pollution: Strengthening the economic case for action</i>.</li>
+    <li>World Bank (2026). <i>World Development Indicators</i>. <a href="https://databank.worldbank.org/">DataBank</a></li>
+    <li>Worldometer (n.d.). Kuwait electricity. <a href="https://www.worldometers.info/electricity/kuwait-electricity/">link</a></li>
+    <li>Yuan, Y., et al. (2020). Dust events and indoor air quality in residential homes in Kuwait. <i>IJERPH</i>, 17(7), 2433. <a href="https://doi.org/10.3390/ijerph17072433">doi</a></li>
+  </ul>
+</article>
+
+<footer class="foot read-only"><span>Kuwait's Pollution Takes a Fiscal Toll · Public Economics Term Project</span><span>Meshari Murad · Fajar Aldousari · Abdullah Al-Samhan</span></footer>
+</div>
+</main>
+
+<nav class="nav" aria-label="Slides">
+  <span class="hint">Use <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>O</kbd> for the contents, <kbd>F</kbd> for fullscreen</span>
+  <span class="sp"></span>
+  <button id="bPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button id="bNext" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <span class="cnt" id="cnt">1 / 23</span>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const SECS=['','The question','Why the air is so heavy','What it does to health','The policy side','Data and model','Results','Conclusion','References'];
+
+  // tables
+  const sum=[['Health spend per capita (US$)','1,356.07','197.61','952.91','394.16','308.47','1,626.97'],['GDP (US$ bn)','136.95','25.79','115.89','46.06','34.89','183.50'],['PM<sub>2.5</sub> (µg/m³)','62.60','5.61','62.14','4.99','50.58','74.50'],['Inflation (%)','2.60','1.19','3.15','2.10','0.54','10.58'],['Exports (% of GDP)','52.84','5.21','58.75','8.77','43.71','74.73'],['Crisis (0/1)','0.22','0.44','0.17','0.38','0','1']];
+  $('#sumtb').innerHTML=sum.map(r=>'<tr><td>'+r[0]+'</td>'+r.slice(1).map(v=>'<td class="n">'+v+'</td>').join('')+'</tr>').join('');
+
+  const ck='<span class="ok"><svg><use href="#i-check"/></svg>Yes</span>', ck10='<span class="ok"><svg><use href="#i-check"/></svg>At 10%</span>', no='<span class="no"><svg><use href="#i-x"/></svg>No</span>';
+  const adf=[['Health spend','−1.667','0.448',no,'−0.620','0.866',no],['GDP','−1.378','0.593',no,'−1.999','0.287',no],['PM<sub>2.5</sub>','−2.746','0.067',no,'−3.563','0.007',ck],['Inflation','−3.142','0.024',ck10,'−2.190','0.210',no],['Exports','−5.879','0.000',ck,'−2.396','0.143',no]];
+  $('#adftb').innerHTML=adf.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td><td>'+r[3]+'</td><td class="n">'+r[4]+'</td><td class="n">'+r[5]+'</td><td>'+r[6]+'</td></tr>').join('');
+
+  const stars=p=>p<0.01?'***':p<0.05?'**':p<0.1?'*':'';
+  const cell=(c,p,ps)=>'<td class="n"><b class="'+(c<0?'dn':'up')+'">'+(c<0?'−':'+')+Math.abs(c).toFixed(2)+'</b><span class="p">'+ps+'</span><span class="st">'+stars(p)+'</span></td>';
+  const ols=[['GDP','+',6.332,0.007,'0.007',9.629,0.0001,'0.000'],['PM<sub>2.5</sub>','+',-14.577,0.034,'0.034',4.742,0.292,'0.292'],['Inflation','+',-49.036,0.020,'0.020',-36.305,0.025,'0.025'],['Exports','+',17.661,0.096,'0.096',-24.743,0.0001,'0.000'],['Crisis','+',303.752,0.004,'0.004',103.491,0.174,'0.174'],['Constant','',528.309,0.063,'0.063',1093.382,0.002,'0.002']];
+  $('#olstb').innerHTML=ols.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+(r[1]?'<span class="sign">+</span>':'')+'</td>'+cell(r[2],r[3],r[4])+cell(r[5],r[6],r[7])+'</tr>').join('')
+    +'<tr class="fit"><td>R² · adjusted</td><td></td><td class="n">0.991 · 0.977</td><td class="n">0.948 · 0.933</td></tr>'
+    +'<tr class="fit"><td>F · p</td><td></td><td class="n">68.91 · 0.003</td><td class="n">65.23 · 0.000</td></tr>';
+
+  // stacked-table labels
+  for(const c of $$('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+
+  // KaTeX
+  if(window.katex) for(const e of $$('.tex')){try{katex.render(e.dataset.tex,e,{displayMode:e.dataset.d==='1',throwOnError:false})}catch(err){}}
+
+  // demand curve
+  const dfig=$('#dfig');
+  const drawD=()=>{const W=dfig.clientWidth,H=dfig.clientHeight,l=54,b=H-44,t=26,r=W-30;
+    const X=v=>l+(r-l)*v, Y=v=>b-(b-t)*v;
+    const p1=[.32,.7],p0=[.68,.3];
+    dfig.innerHTML='<svg viewBox="0 0 '+W+' '+H+'"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--acc)"/></marker></defs>'
+    +'<path d="M'+l+' '+t+'V'+b+'H'+r+'" fill="none" stroke="var(--mute)" stroke-width="1.5"/>'
+    +'<path d="M'+X(.05)+' '+Y(.93)+'L'+X(.95)+' '+Y(.07)+'" stroke="var(--ink)" stroke-width="2.5"/>'
+    +'<text x="'+X(.95)+'" y="'+(Y(.07)-12)+'" text-anchor="end" font-size="14" font-weight="700" fill="var(--ink)">D</text>'
+    +[[p1,'True cost','var(--mute)'],[p0,'Subsidised','var(--acc)']].map(([p,lab,c])=>'<path d="M'+l+' '+Y(p[1])+'H'+X(p[0])+'V'+b+'" fill="none" stroke="'+c+'" stroke-dasharray="4 4" stroke-width="1.5"/><circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6" fill="'+c+'"/><text x="'+(l-8)+'" y="'+(Y(p[1])+4)+'" text-anchor="end" font-size="12" fill="'+c+'">'+(c==='var(--acc)'?'P₀':'P₁')+'</text><text x="'+X(p[0])+'" y="'+(b+18)+'" text-anchor="middle" font-size="12" fill="'+c+'">'+(c==='var(--acc)'?'Q₀':'Q₁')+'</text><text x="'+(X(p[0])+12)+'" y="'+(Y(p[1])-10)+'" font-size="13" font-weight="700" fill="'+c+'">'+lab+'</text>').join('')
+    +'<path d="M'+X(.38)+' '+Y(.58)+'L'+X(.6)+' '+Y(.36)+'" stroke="var(--acc)" stroke-width="2" marker-end="url(#ah)"/>'
+    +'<text x="'+((l+r)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--mute)">Quantity of water and energy</text>'
+    +'<text transform="translate(16 '+((t+b)/2)+') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--mute)">Price</text></svg>'};
+  const roD=new ResizeObserver(drawD); roD.observe(dfig);
+
+  // contents + chips
+  const slides=$$('.slide');
+  let html='',last=-1,k=0;
+  slides.forEach(s=>{const n=+s.dataset.s;if(n===0)return;if(n!==last){html+='<li class="g"><b>'+String(n).padStart(2,'0')+'</b> · '+SECS[n]+'</li>';last=n;k=0}k++;
+    html+='<li><a href="#'+s.id+'" data-id="'+s.id+'"><span>'+n+'.'+k+'</span>'+s.dataset.t+'</a></li>'});
+  $('#toc').innerHTML=html;
+  $('#chips').innerHTML=SECS.slice(1).map((t,i)=>'<a href="#o'+(i+1)+'">'+t+'</a>').join('');
+  const links=$$('#toc a');
+
+  let cur=0;
+  const mark=id=>links.forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+  const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('is-cur',j===cur));
+    $('#cnt').textContent=(cur+1)+' / '+slides.length;mark(slides[cur].id);slides[cur].scrollTop=0;
+    const a=links.find(a=>a.classList.contains('on'));if(a)a.scrollIntoView({block:'nearest'})};
+  const present=()=>document.body.classList.contains('present');
+  const setMode=p=>{if(p){const y=innerHeight*.35;let best=0;slides.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)best=i});cur=best}
+    document.body.classList.toggle('present',p);$('#bPres').setAttribute('aria-pressed',p);$('#bRead').setAttribute('aria-pressed',!p);
+    if(p)go(cur);else{slides[cur].scrollIntoView({block:'start'});}};
+  $('#bRead').onclick=()=>setMode(false);
+  $('#bPres').onclick=()=>setMode(true);
+  $('#bPrev').onclick=()=>go(cur-1);
+  $('#bNext').onclick=()=>go(cur+1);
+  $('#bHome').onclick=()=>{if(present())go(0);else scrollTo({top:0,behavior:'smooth'})};
+
+  const narrow=()=>matchMedia('(max-width:900px)').matches;
+  const toggleNav=()=>{if(narrow())document.body.classList.toggle('nav-on');else document.body.classList.toggle('nav-off')};
+  $('#bMenu').onclick=toggleNav;
+  $('#veil').onclick=()=>document.body.classList.remove('nav-on');
+
+  const navTo=(id,e)=>{const i=slides.findIndex(s=>s.id===id);if(present()&&i>=0){e&&e.preventDefault();go(i)}document.body.classList.remove('nav-on')};
+  links.forEach(a=>a.addEventListener('click',e=>navTo(a.dataset.id,e)));
+  $$('#chips a').forEach((a,i)=>a.addEventListener('click',e=>{if(present()){e.preventDefault();go(slides.findIndex(s=>+s.dataset.s===i+1))}}));
+
+  $('#bTheme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'};
+  const full=()=>{try{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch?.(()=>{})}catch(e){}};
+  $('#bFull').onclick=full;
+
+  addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const k=e.key.toLowerCase();
+    if(k==='o'){toggleNav();return}if(k==='f'){full();return}
+    if(!present())return;
+    if(['arrowright','pagedown',' '].includes(k)){e.preventDefault();go(cur+1)}
+    else if(['arrowleft','pageup'].includes(k)){e.preventDefault();go(cur-1)}
+    else if(k==='home')go(0);else if(k==='end')go(slides.length-1)});
+
+  const io=new IntersectionObserver(es=>{if(present())return;es.forEach(en=>{if(en.isIntersecting){cur=slides.indexOf(en.target);mark(en.target.id)}})},{rootMargin:'-35% 0px -60% 0px'});
+  slides.forEach(s=>io.observe(s));
+  go(0);
+}
+</script>
+</body>
+</html>
