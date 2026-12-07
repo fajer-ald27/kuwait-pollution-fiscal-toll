@@ -58,7 +58,7 @@ sub{font-size:.68em;line-height:0}
 .tb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb:focus-visible,.toc a:focus-visible,.nav button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,var(--acc),var(--acc2));color:#fff;font-weight:800;font-size:13px;letter-spacing:-.02em}
-.bt{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 80%,var(--mute));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:14px;border-left:1px solid var(--line)}
+.bt{font-size:14px;padding-left:4px!important;border-left:0!important;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 80%,var(--mute));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:14px;border-left:1px solid var(--line)}
 .sp{flex:1}
 .modes{display:flex;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
 .modes .tb{border:0;background:transparent;height:30px}
@@ -66,17 +66,16 @@ sub{font-size:.68em;line-height:0}
 @media(max-width:760px){.bt,.opt{display:none}}
 </style>
 <header class="bar">
-  <button class="tb" id="bMenu" aria-label="Contents"><svg><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <span class="mark" aria-hidden="true">PE</span>
+  <button class="tb" id="bMenu" aria-label="Contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <span class="bt">Kuwait's pollution takes a fiscal toll</span>
   <span class="sp"></span>
-  <button class="tb opt" id="bHome" aria-label="Back to start"><svg><path d="M4 11l8-7 8 7v9H4z"/></svg></button>
+  <button class="tb opt" id="bHome" aria-label="Back to start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></button>
   <div class="modes" role="group" aria-label="View">
-    <button class="tb" id="bRead" aria-pressed="true"><svg><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>Read</button>
-    <button class="tb" id="bPres" aria-pressed="false"><svg><path d="M8 5l11 7-11 7z"/></svg>Present</button>
+    <button class="tb" id="bRead" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>Read</button>
+    <button class="tb" id="bPres" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Present</button>
   </div>
-  <button class="tb" id="bTheme" aria-label="Light or dark"><svg><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg></button>
-  <button class="tb opt" id="bFull" aria-label="Fullscreen"><svg><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="tb" id="bTheme" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg></button>
+  <button class="tb opt" id="bFull" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </header>
 
 <style>
@@ -102,9 +101,9 @@ body.nav-on .side{transform:none}body.nav-on .veil{display:block;position:fixed;
 </style>
 <aside class="side" id="side" aria-label="Contents">
   <div class="hd">
-    <div class="k"><span>Contents</span><span>Term project</span></div>
+    <div class="k"><span>Contents</span><span>Term Project</span></div>
     <h2>Kuwait's Pollution Takes a Fiscal Toll</h2>
-    <p>Public Economics · Murad, Aldousari &amp; Al-Samhan</p>
+    <p>Public Economics Term Project<br>Meshari Murad, Fajar Aldousari &amp; Abdullah Al-Samhan</p>
   </div>
   <ul class="toc" id="toc"></ul>
 </aside>
@@ -156,9 +155,12 @@ body.nav-off.present .nav{left:0}
 .strip div:first-child{border-left:0}
 .strip b{display:block;font-size:30px;font-weight:800;color:var(--acc);letter-spacing:-.02em;line-height:1}
 .strip span{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips a{font-size:14.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 14px}
-.chips a:hover{border-color:var(--acc);color:var(--acc)}
+.chips{margin-top:30px!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;border-top:1px solid var(--line);margin-top:6px}
+.chips a{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;gap:8px;padding:12px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px}
+.chips a b{font-size:14px;font-weight:700;color:var(--acc);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.chips a i{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.chips a:hover{color:var(--acc)}
+@media(max-width:600px){.chips{grid-template-columns:minmax(0,1fr)}}
 .by{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .by span{display:inline-flex;align-items:center;gap:7px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 12px}
 .by svg{width:14px;height:14px;fill:none;stroke:var(--mute);stroke-width:2}
@@ -166,7 +168,7 @@ body.nav-off.present .nav{left:0}
 body.present .cover.is-cur{display:flex;flex-direction:column;justify-content:center}
 </style>
 <article class="slide cover" id="start" data-t="Start" data-s="0">
-  <p class="eyebrow" style="display:block">Public Economics · Term project</p>
+  <p class="eyebrow" style="display:block">Public Economics · Term Project</p>
   <h1>Kuwait's pollution <span>takes a fiscal toll</span></h1>
   <p class="lede">Kuwait's dust levels run almost nine times the WHO guideline, and its healthcare is free for citizens and residents. This project follows the chain from subsidised water to fine particles to admissions, then asks the World Bank data whether PM<sub>2.5</sub> shows up in health spending per capita.</p>
   <div class="by">
@@ -174,13 +176,7 @@ body.present .cover.is-cur{display:flex;flex-direction:column;justify-content:ce
     <span><svg><use href="#i-user"/></svg>Fajar Aldousari</span>
     <span><svg><use href="#i-user"/></svg>Abdullah Al-Samhan</span>
   </div>
-  <div class="strip">
-    <div><b>8</b><span>Sections</span></div>
-    <div><b>22</b><span>Topics</span></div>
-    <div><b>23</b><span>Slides</span></div>
-    <div><b>6</b><span>Tables</span></div>
-  </div>
-  <div class="chips" id="chips"></div>
+  <nav class="chips" id="chips" aria-label="Contents"></nav>
 </article>
 
 <style>
@@ -624,7 +620,7 @@ figcaption b{color:var(--acc)}
   slides.forEach(s=>{const n=+s.dataset.s;if(n===0)return;if(n!==last){html+='<li class="g"><b>'+String(n).padStart(2,'0')+'</b> · '+SECS[n]+'</li>';last=n;k=0}k++;
     html+='<li><a href="#'+s.id+'" data-id="'+s.id+'"><span>'+n+'.'+k+'</span>'+s.dataset.t+'</a></li>'});
   $('#toc').innerHTML=html;
-  $('#chips').innerHTML=SECS.slice(1).map((t,i)=>'<a href="#o'+(i+1)+'">'+t+'</a>').join('');
+  $('#chips').innerHTML=SECS.slice(1).map((t,i)=>{const n=slides.filter(x=>+x.dataset.s===i+1).length;return '<a href="#o'+(i+1)+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+t+'</span><i>'+n+(n>1?' slides':' slide')+'</i></a>'}).join('');
   const links=$$('#toc a');
 
   let cur=0;
